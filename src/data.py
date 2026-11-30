@@ -1,12 +1,11 @@
 
-# Data mahasiswa dan ketentuan program
+# Data mahasiswa dan aktivitas akademik
 
 daftar_mahasiswa = [
     {
         "nim": "261712046",
         "nama": "Cinta Nora Hutasoit",
         "kehadiran": [],
-        "aktivitas": [],
         "nilai": {
             "proyek": [],
             "tugas": [],
@@ -18,7 +17,6 @@ daftar_mahasiswa = [
         "nim": "261712065",
         "nama": "Muhammad Raihan Ikrimah Siregar",
         "kehadiran": [],
-        "aktivitas": [],
         "nilai": {
             "proyek": [],
             "tugas": [],
@@ -30,7 +28,6 @@ daftar_mahasiswa = [
         "nim": "261712051",
         "nama": "Dance Trisindo Sianturi",
         "kehadiran": [],
-        "aktivitas": [],
         "nilai": {
             "proyek": [],
             "tugas": [],
@@ -42,7 +39,6 @@ daftar_mahasiswa = [
         "nim": "261712055",
         "nama": "Elvira Natalia Angraini Hutabarat",
         "kehadiran": [],
-        "aktivitas": [],
         "nilai": {
             "proyek": [],
             "tugas": [],
@@ -54,7 +50,6 @@ daftar_mahasiswa = [
         "nim": "261712058",
         "nama": "Taqiyya Mafaza",
         "kehadiran": [],
-        "aktivitas": [],
         "nilai": {
             "proyek": [],
             "tugas": [],
@@ -64,6 +59,10 @@ daftar_mahasiswa = [
     }
 ]
 
+# Daftar seluruh kegiatan akademik
+daftar_aktivitas = []
+
+# Batas minimal persentase kehadiran
 batas_kehadiran = 80
 
 
