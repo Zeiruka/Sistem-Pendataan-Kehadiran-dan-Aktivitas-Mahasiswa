@@ -33,7 +33,6 @@ def tambah_data():
             "nim": nim,
             "nama": nama,
             "kehadiran": [],
-            "aktivitas": [],
             "nilai": {
                 "proyek": [],
                 "tugas": [],
@@ -67,11 +66,18 @@ def tampilkan_data():
 
 def hapus_data():
     judul("Hapus Data Mahasiswa")
+
     mahasiswa = data.pilih_mahasiswa()
 
     if mahasiswa != None:
         if konfirmasi("Yakin menghapus " + mahasiswa["nama"] + "?"):
             data.daftar_mahasiswa.remove(mahasiswa)
+
+            # Menghapus mahasiswa dari daftar peserta aktivitas
+            for aktivitas in data.daftar_aktivitas:
+                if mahasiswa["nim"] in aktivitas["peserta"]:
+                    aktivitas["peserta"].remove(mahasiswa["nim"])
+
             print("Data mahasiswa berhasil dihapus.")
         else:
             print("Penghapusan dibatalkan.")
