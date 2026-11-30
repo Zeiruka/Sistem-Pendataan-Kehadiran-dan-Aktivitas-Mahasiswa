@@ -3,7 +3,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.x-blue?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/SDGs-4%20Pendidikan%20Berkualitas-red?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/SDGs%204-Pendidikan%20Berkualitas-red?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Mata%20Kuliah-Dasar%20Pemrograman-green?style=for-the-badge" />
 </p>
 
