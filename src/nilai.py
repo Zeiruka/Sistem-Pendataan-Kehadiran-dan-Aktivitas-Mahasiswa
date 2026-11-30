@@ -20,6 +20,7 @@ def input_nilai():
         return
 
     print("Mahasiswa:", mahasiswa["nama"])
+
     print("\nKomponen Penilaian:")
     print("1. Proyek (50%)")
     print("2. Tugas (20%)")
@@ -80,7 +81,7 @@ def rekap_nilai():
     for mahasiswa in data.daftar_mahasiswa:
         nilai = mahasiswa["nilai"]
 
-        print("\n" + mahasiswa["nim"] + " - " + mahasiswa["nama"])
+        print("\n", mahasiswa["nim"], "-", mahasiswa["nama"])
 
         if len(nilai["proyek"]) > 0:
             rata_proyek = sum(nilai["proyek"]) / len(nilai["proyek"])
@@ -90,7 +91,7 @@ def rekap_nilai():
 
         if len(nilai["tugas"]) > 0:
             rata_tugas = sum(nilai["tugas"]) / len(nilai["tugas"])
-            print("Rata-rata Tugas :", round(rata_tugas, 2))
+            print("Rata-rata Tugas:", round(rata_tugas, 2))
         else:
             print("Tugas: Belum ada nilai")
 
