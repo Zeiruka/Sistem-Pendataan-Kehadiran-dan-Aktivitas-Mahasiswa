@@ -12,7 +12,42 @@ def catat_kehadiran():
         print("Belum ada data mahasiswa.")
         return
 
-    tanggal = input("Masukkan tanggal (contoh 01-12-2026): ")
+    # Memeriksa format dan validitas tanggal
+    tanggal = input("Masukkan tanggal (DD-MM-YYYY): ")
+
+    while True:
+        bagian = tanggal.split("-")
+
+        if len(bagian) != 3:
+            print("Format tanggal harus DD-MM-YYYY.")
+        elif not (bagian[0].isdigit() and bagian[1].isdigit() and bagian[2].isdigit()):
+            print("Tanggal harus menggunakan angka.")
+        else:
+            hari = int(bagian[0])
+            bulan = int(bagian[1])
+            tahun = int(bagian[2])
+
+            if bulan < 1 or bulan > 12:
+                print("Bulan tidak valid.")
+            elif tahun < 1:
+                print("Tahun tidak valid.")
+            else:
+                jumlah_hari = 31
+
+                if bulan == 4 or bulan == 6 or bulan == 9 or bulan == 11:
+                    jumlah_hari = 30
+                elif bulan == 2:
+                    if tahun % 400 == 0 or (tahun % 4 == 0 and tahun % 100 != 0):
+                        jumlah_hari = 29
+                    else:
+                        jumlah_hari = 28
+
+                if hari >= 1 and hari <= jumlah_hari:
+                    break
+                else:
+                    print("Tanggal tidak valid.")
+
+        tanggal = input("Masukkan tanggal kembali: ")
 
     # Memeriksa apakah tanggal tersebut sudah pernah dicatat
     for mahasiswa in data.daftar_mahasiswa:
