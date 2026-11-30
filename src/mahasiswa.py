@@ -1,7 +1,8 @@
+
 # Fitur pengelolaan data mahasiswa
 
 import data
-from helper import judul, garis, input_teks, konfirmasi
+from helper import judul, input_teks, konfirmasi
 
 
 def tambah_data():
@@ -32,8 +33,15 @@ def tambah_data():
             "nim": nim,
             "nama": nama,
             "kehadiran": [],
-            "aktivitas": []
+            "aktivitas": [],
+            "nilai": {
+                "proyek": [],
+                "tugas": [],
+                "uts": None,
+                "uas": None
+            }
         }
+
         data.daftar_mahasiswa.append(mahasiswa_baru)
         print("Data mahasiswa berhasil ditambahkan.")
     else:
@@ -47,8 +55,10 @@ def tampilkan_data():
         print("Belum ada data mahasiswa.")
     else:
         nomor = 1
+
         for mahasiswa in data.daftar_mahasiswa:
             angkatan = "20" + mahasiswa["nim"][:2]
+
             print(nomor, mahasiswa["nim"], angkatan, mahasiswa["nama"])
             nomor += 1
 
