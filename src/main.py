@@ -5,6 +5,7 @@ import mahasiswa
 import kehadiran
 import aktivitas
 import nilai
+
 from helper import judul, garis, input_angka
 
 
@@ -28,26 +29,36 @@ def main():
 
     while pilihan != 0:
         tampilkan_menu()
+
         pilihan = input_angka("Pilih menu (0-9): ", 0, 9)
 
         if pilihan == 1:
             mahasiswa.tambah_data()
+
         elif pilihan == 2:
             mahasiswa.tampilkan_data()
+
         elif pilihan == 3:
             mahasiswa.hapus_data()
+
         elif pilihan == 4:
             kehadiran.catat_kehadiran()
+
         elif pilihan == 5:
             aktivitas.catat_aktivitas()
+
         elif pilihan == 6:
             kehadiran.rekap_kehadiran()
+
         elif pilihan == 7:
             aktivitas.laporan_aktivitas()
+
         elif pilihan == 8:
             nilai.input_nilai()
+
         elif pilihan == 9:
             nilai.rekap_nilai()
+
         elif pilihan == 0:
             print("Terima kasih telah menggunakan program.")
 
