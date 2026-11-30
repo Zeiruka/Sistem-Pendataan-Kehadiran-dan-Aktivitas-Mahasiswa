@@ -47,7 +47,7 @@ def rekap_kehadiran():
 
     # Judul kolom
     print(f"{'NIM':<12}{'Nama Mahasiswa':<34}{'H':<4}{'I':<4}{'S':<4}{'A':<4}{'Persen':<9}{'Keterangan'}")
-    print("-" * 90)
+    print("-" * 81)
 
     for mahasiswa in data.daftar_mahasiswa:
         hadir = 0
