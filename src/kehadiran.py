@@ -1,3 +1,4 @@
+
 # Fitur pencatatan dan rekap kehadiran
 
 import data
@@ -44,8 +45,9 @@ def rekap_kehadiran():
         print("Belum ada data mahasiswa.")
         return
 
-    print("NIM          Nama                    H  I  S  A  Persen  Keterangan")
-    garis()
+    # Judul kolom
+    print(f"{'NIM':<12}{'Nama Mahasiswa':<34}{'H':<4}{'I':<4}{'S':<4}{'A':<4}{'Persen':<9}{'Keterangan'}")
+    print("-" * 90)
 
     for mahasiswa in data.daftar_mahasiswa:
         hadir = 0
@@ -78,7 +80,8 @@ def rekap_kehadiran():
             else:
                 keterangan = "Kurang"
 
-        print(mahasiswa["nim"], mahasiswa["nama"], hadir, izin, sakit, alpa,
-              persen_teks, keterangan)
+        # Menampilkan data dengan lebar kolom tetap
+        print(f"{mahasiswa['nim']:<12}{mahasiswa['nama']:<34}{hadir:<4}{izin:<4}{sakit:<4}{alpa:<4}{persen_teks:<9}{keterangan}")
 
+    print("-" * 90)
     print("\nBatas minimal kehadiran:", data.batas_kehadiran, "%")
