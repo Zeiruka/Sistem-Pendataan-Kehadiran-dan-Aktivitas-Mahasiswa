@@ -1,3 +1,4 @@
+
 # Fungsi bantuan untuk tampilan dan input
 
 
@@ -14,11 +15,11 @@ def judul(teks):
 def input_teks(pesan):
     teks = input(pesan)
 
-    while teks == "":
+    while teks.strip() == "":
         print("Input tidak boleh kosong.")
         teks = input(pesan)
 
-    return teks
+    return teks.strip()
 
 
 def input_angka(pesan, minimal, maksimal):
