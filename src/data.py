@@ -1,14 +1,16 @@
 
-# Data mahasiswa dan aktivitas akademik
+# Modul data: penyimpanan data, konstanta, dan fungsi pencarian
 
+# Data mahasiswa
 daftar_mahasiswa = [
     {
         "nim": "261712046",
         "nama": "Cinta Nora Hutasoit",
         "kehadiran": [],
+        "aktivitas": [],
         "nilai": {
-            "proyek": [],
-            "tugas": [],
+            "proyek": None,
+            "tugas": None,
             "uts": None,
             "uas": None
         }
@@ -17,9 +19,10 @@ daftar_mahasiswa = [
         "nim": "261712065",
         "nama": "Muhammad Raihan Ikrimah Siregar",
         "kehadiran": [],
+        "aktivitas": [],
         "nilai": {
-            "proyek": [],
-            "tugas": [],
+            "proyek": None,
+            "tugas": None,
             "uts": None,
             "uas": None
         }
@@ -28,20 +31,22 @@ daftar_mahasiswa = [
         "nim": "261712051",
         "nama": "Dance Trisindo Sianturi",
         "kehadiran": [],
+        "aktivitas": [],
         "nilai": {
-            "proyek": [],
-            "tugas": [],
+            "proyek": None,
+            "tugas": None,
             "uts": None,
             "uas": None
         }
     },
     {
         "nim": "261712055",
-        "nama": "Elvira Natalia Angraini Hutabarat",
+        "nama": "Elvira Natalia Anggraini Hutabarat",
         "kehadiran": [],
+        "aktivitas": [],
         "nilai": {
-            "proyek": [],
-            "tugas": [],
+            "proyek": None,
+            "tugas": None,
             "uts": None,
             "uas": None
         }
@@ -50,22 +55,35 @@ daftar_mahasiswa = [
         "nim": "261712058",
         "nama": "Taqiyya Mafaza",
         "kehadiran": [],
+        "aktivitas": [],
         "nilai": {
-            "proyek": [],
-            "tugas": [],
+            "proyek": None,
+            "tugas": None,
             "uts": None,
             "uas": None
         }
     }
 ]
 
-# Daftar seluruh kegiatan akademik
+
+# Data aktivitas akademik
 daftar_aktivitas = []
 
-# Batas minimal persentase kehadiran
+
+# Jenis aktivitas akademik
+jenis_aktivitas = [
+    "Praktikum",
+    "Proyek",
+    "Seminar",
+    "Lainnya"
+]
+
+
+# Batas minimal kehadiran
 batas_kehadiran = 80
 
 
+# Fungsi mencari mahasiswa berdasarkan NIM
 def cari_mahasiswa(nim):
     for mahasiswa in daftar_mahasiswa:
         if mahasiswa["nim"] == nim:
@@ -74,11 +92,23 @@ def cari_mahasiswa(nim):
     return None
 
 
+# Fungsi memilih mahasiswa berdasarkan NIM
 def pilih_mahasiswa():
-    nim = input("Masukkan NIM: ")
+    if len(daftar_mahasiswa) == 0:
+        print("Belum ada data mahasiswa.")
+        return None
+
+    print("\nDaftar Mahasiswa:")
+
+    for mahasiswa in daftar_mahasiswa:
+        print(mahasiswa["nim"], "-", mahasiswa["nama"])
+
+    nim = input("\nMasukkan NIM mahasiswa: ")
+
     mahasiswa = cari_mahasiswa(nim)
 
-    if mahasiswa == None:
-        print("NIM tidak ditemukan.")
+    if mahasiswa is None:
+        print("Mahasiswa tidak ditemukan.")
+        return None
 
     return mahasiswa
