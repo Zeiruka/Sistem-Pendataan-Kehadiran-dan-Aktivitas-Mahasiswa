@@ -28,7 +28,7 @@ def tampilkan_menu():
     print("9. Rekap Nilai")
 
     print("\n[ KELUAR ]")
-    print("0. Keluar")
+    print("0. Keluar\n")
 
     garis()
 
