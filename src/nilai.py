@@ -19,39 +19,62 @@ def input_nilai():
     if mahasiswa == None:
         return
 
-    print("Mahasiswa:", mahasiswa["nama"])
+    print("\nMahasiswa:", mahasiswa["nama"])
+    print("\nMasukkan seluruh komponen nilai.")
+
+    # Mengisi semua nilai
+    proyek = input_angka("Nilai Rata-rata Proyek (0-100): ", 0, 100)
+    tugas = input_angka("Nilai Rata-rata Tugas (0-100): ", 0, 100)
+    uts = input_angka("Nilai UTS (0-100): ", 0, 100)
+    uas = input_angka("Nilai UAS (0-100): ", 0, 100)
 
     while True:
-        print("\nKomponen Penilaian:")
-        print("1. Proyek (50%)")
-        print("2. Tugas (20%)")
-        print("3. UTS (15%)")
-        print("4. UAS (15%)")
+        judul("Periksa Nilai Mahasiswa")
 
-        pilihan = input_angka("Pilih komponen: ", 1, 4)
+        print("Nama   :", mahasiswa["nama"])
+        print("Proyek :", proyek)
+        print("Tugas  :", tugas)
+        print("UTS    :", uts)
+        print("UAS    :", uas)
+
+        print("\n1. Simpan Nilai")
+        print("2. Ubah Nilai")
+        print("3. Batalkan")
+
+        pilihan = input_angka("Pilih menu (1-3): ", 1, 3)
 
         if pilihan == 1:
-            nilai = input_angka("Nilai Rata-rata Proyek (0-100): ", 0, 100)
-            mahasiswa["nilai"]["proyek"] = nilai
-            print("Nilai Proyek berhasil disimpan.")
+            mahasiswa["nilai"]["proyek"] = proyek
+            mahasiswa["nilai"]["tugas"] = tugas
+            mahasiswa["nilai"]["uts"] = uts
+            mahasiswa["nilai"]["uas"] = uas
+
+            print("\nSeluruh nilai berhasil disimpan.")
+            break
 
         elif pilihan == 2:
-            nilai = input_angka("Nilai Rata-rata Tugas (0-100): ", 0, 100)
-            mahasiswa["nilai"]["tugas"] = nilai
-            print("Nilai Tugas berhasil disimpan.")
+            print("\nPilih nilai yang ingin diubah.")
+            print("1. Proyek")
+            print("2. Tugas")
+            print("3. UTS")
+            print("4. UAS")
+
+            ubah = input_angka("Pilih komponen (1-4): ", 1, 4)
+
+            if ubah == 1:
+                proyek = input_angka("Nilai Rata-rata Proyek (0-100): ", 0, 100)
+
+            elif ubah == 2:
+                tugas = input_angka("Nilai Rata-rata Tugas (0-100): ", 0, 100)
+
+            elif ubah == 3:
+                uts = input_angka("Nilai UTS (0-100): ", 0, 100)
+
+            elif ubah == 4:
+                uas = input_angka("Nilai UAS (0-100): ", 0, 100)
 
         elif pilihan == 3:
-            nilai = input_angka("Nilai UTS (0-100): ", 0, 100)
-            mahasiswa["nilai"]["uts"] = nilai
-            print("Nilai UTS berhasil disimpan.")
-
-        elif pilihan == 4:
-            nilai = input_angka("Nilai UAS (0-100): ", 0, 100)
-            mahasiswa["nilai"]["uas"] = nilai
-            print("Nilai UAS berhasil disimpan.")
-
-        if not konfirmasi("\nIngin input komponen nilai lainnya?"):
-            print("Kembali ke menu utama.")
+            print("\nPenginputan nilai dibatalkan.")
             break
 
 
