@@ -11,16 +11,25 @@ from helper import judul, garis, input_angka
 
 def tampilkan_menu():
     judul("Sistem Pendataan Kehadiran dan Aktivitas")
+
+    print("\n[ DATA MAHASISWA ]")
     print("1. Tambah Data Mahasiswa")
     print("2. Tampilkan Data Mahasiswa")
     print("3. Hapus Data Mahasiswa")
+
+    print("\n[ INPUT DATA ]")
     print("4. Catat Kehadiran")
     print("5. Catat Aktivitas Akademik")
-    print("6. Rekap Kehadiran")
-    print("7. Laporan Aktivitas")
-    print("8. Input Nilai")
+    print("6. Input Nilai")
+
+    print("\n[ REKAP DAN LAPORAN ]")
+    print("7. Rekap Kehadiran")
+    print("8. Laporan Aktivitas")
     print("9. Rekap Nilai")
+
+    print("\n[ KELUAR ]")
     print("0. Keluar")
+
     garis()
 
 
@@ -48,22 +57,23 @@ def main():
             aktivitas.catat_aktivitas()
 
         elif pilihan == 6:
-            kehadiran.rekap_kehadiran()
+            nilai.input_nilai()
 
         elif pilihan == 7:
-            aktivitas.laporan_aktivitas()
+            kehadiran.rekap_kehadiran()
 
         elif pilihan == 8:
-            nilai.input_nilai()
+            aktivitas.laporan_aktivitas()
 
         elif pilihan == 9:
             nilai.rekap_nilai()
 
         elif pilihan == 0:
-            print("Terima kasih telah menggunakan program.")
+            print("\nTerima kasih telah menggunakan program.")
 
         if pilihan != 0:
             input("\nTekan Enter untuk kembali ke menu.")
 
 
-main()
+if __name__ == "__main__":
+    main()
