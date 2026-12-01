@@ -69,7 +69,9 @@ def laporan_aktivitas():
     judul("Laporan Aktivitas Akademik")
 
     if len(data.daftar_aktivitas) == 0:
-        print("Belum ada aktivitas akademik.")
+        print("\nBelum ada data mahasiswa yang hadir pada tanggal tersebut.")
+        print("Silakan catat kehadiran mahasiswa terlebih dahulu.")
+        print("Pastikan tanggal kehadiran sesuai dengan tanggal aktivitas.")
         return
 
     nomor = 1
