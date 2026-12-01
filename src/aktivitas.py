@@ -29,7 +29,9 @@ def catat_aktivitas():
                     peserta.append(mahasiswa["nim"])
 
         if len(peserta) == 0:
-            print("\nBelum ada mahasiswa yang tercatat hadir pada tanggal tersebut.")
+            print("\nBelum ada data mahasiswa yang hadir pada tanggal tersebut.")
+            print("Silakan catat kehadiran mahasiswa terlebih dahulu.")
+            print("Pastikan tanggal kehadiran sesuai dengan tanggal aktivitas.")
             return
 
         print("\nDaftar Peserta:")
@@ -69,9 +71,7 @@ def laporan_aktivitas():
     judul("Laporan Aktivitas Akademik")
 
     if len(data.daftar_aktivitas) == 0:
-        print("\nBelum ada data mahasiswa yang hadir pada tanggal tersebut.")
-        print("Silakan catat kehadiran mahasiswa terlebih dahulu.")
-        print("Pastikan tanggal kehadiran sesuai dengan tanggal aktivitas.")
+        print("Belum ada aktivitas akademik.")
         return
 
     nomor = 1
