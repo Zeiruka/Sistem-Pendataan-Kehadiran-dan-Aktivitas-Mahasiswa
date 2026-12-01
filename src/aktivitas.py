@@ -13,12 +13,11 @@ def catat_aktivitas():
         return
 
     while True:
-        print("\nMasukkan informasi kegiatan.")
+        print("\nMasukkan informasi aktivitas.")
 
-        tanggal = input_teks("Tanggal (DD-MM-YYYY): ")
-        nama = input_teks("Nama kegiatan       : ")
-        mata_kuliah = input_teks("Mata kuliah         : ")
-        keterangan = input_teks("Keterangan          : ")
+        tanggal = input_teks("Tanggal     : ")
+        mata_kuliah = input_teks("Mata kuliah : ")
+        keterangan = input_teks("Keterangan  : ")
 
         # Mengambil mahasiswa yang hadir pada tanggal tersebut
         peserta = []
@@ -37,11 +36,8 @@ def catat_aktivitas():
             mahasiswa = data.cari_mahasiswa(nim)
             print("-", mahasiswa["nama"], "(", nim, ")")
 
-        print("\nJumlah peserta:", len(peserta))
-
         judul("Periksa Data Aktivitas Akademik")
         print("Tanggal       :", tanggal)
-        print("Nama kegiatan :", nama)
         print("Mata kuliah   :", mata_kuliah)
         print("Keterangan    :", keterangan)
         print("Jumlah peserta:", len(peserta))
@@ -49,7 +45,6 @@ def catat_aktivitas():
         if konfirmasi("\nApakah data sudah benar?"):
             aktivitas_baru = {
                 "tanggal": tanggal,
-                "nama_kegiatan": nama,
                 "mata_kuliah": mata_kuliah,
                 "keterangan": keterangan,
                 "peserta": peserta
@@ -81,7 +76,6 @@ def laporan_aktivitas():
         print("-" * 55)
 
         print("Tanggal       :", aktivitas["tanggal"])
-        print("Nama kegiatan :", aktivitas["nama_kegiatan"])
         print("Mata kuliah   :", aktivitas["mata_kuliah"])
         print("Keterangan    :", aktivitas["keterangan"])
         print("Jumlah peserta:", len(aktivitas["peserta"]))
