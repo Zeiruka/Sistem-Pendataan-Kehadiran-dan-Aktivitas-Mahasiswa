@@ -78,6 +78,10 @@ def hitung_nilai_akhir(mahasiswa):
 def rekap_nilai():
     judul("Rekap Nilai Mahasiswa")
 
+    if len(data.daftar_mahasiswa) == 0:
+        print("Belum ada data mahasiswa.")
+        return
+
     for mahasiswa in data.daftar_mahasiswa:
         nilai = mahasiswa["nilai"]
 
@@ -109,6 +113,7 @@ def rekap_nilai():
 
         if nilai_akhir == None:
             print("Nilai akhir: Belum lengkap")
+
         else:
             print("Nilai akhir:", round(nilai_akhir, 2))
 
