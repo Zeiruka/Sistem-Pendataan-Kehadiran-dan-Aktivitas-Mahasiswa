@@ -1,9 +1,11 @@
+
 # Fitur pencatatan dan rekap nilai mahasiswa
 
 import data
 from helper import judul, input_angka
 
 
+# Bobot setiap komponen nilai
 bobot_proyek = 50
 bobot_tugas = 20
 bobot_uts = 15
@@ -23,7 +25,7 @@ def input_nilai():
         for i, mhs in enumerate(data.daftar_mahasiswa, 1):
             print(f"{i}. {mhs['nama']} - {mhs['nim']}")
 
-        pilihan = input("\nPilih nomor atau masukkan NIM: ")
+        pilihan = input("\nPilih nomor atau masukkan NIM: ").strip()
 
         mahasiswa = None
 
@@ -32,14 +34,13 @@ def input_nilai():
         else:
             mahasiswa = data.cari_mahasiswa(pilihan)
 
-        if mahasiswa == None:
+        if mahasiswa is None:
             print("Mahasiswa tidak ditemukan.")
             return
 
         print("\nMahasiswa:", mahasiswa["nama"])
         print("\nMasukkan seluruh komponen nilai.")
 
-        # Mengisi semua nilai
         proyek = input_angka("Nilai Rata-rata Proyek (0-100): ", 0, 100)
         tugas = input_angka("Nilai Rata-rata Tugas (0-100): ", 0, 100)
         uts = input_angka("Nilai UTS (0-100): ", 0, 100)
@@ -79,10 +80,14 @@ def input_nilai():
                 ubah = input_angka("Pilih komponen (1-4): ", 1, 4)
 
                 if ubah == 1:
-                    proyek = input_angka("Nilai Rata-rata Proyek (0-100): ", 0, 100)
+                    proyek = input_angka(
+                        "Nilai Rata-rata Proyek (0-100): ", 0, 100
+                    )
 
                 elif ubah == 2:
-                    tugas = input_angka("Nilai Rata-rata Tugas (0-100): ", 0, 100)
+                    tugas = input_angka(
+                        "Nilai Rata-rata Tugas (0-100): ", 0, 100
+                    )
 
                 elif ubah == 3:
                     uts = input_angka("Nilai UTS (0-100): ", 0, 100)
@@ -106,13 +111,12 @@ def input_nilai():
 def hitung_nilai_akhir(mahasiswa):
     nilai = mahasiswa["nilai"]
 
-    if nilai["proyek"] == None:
-        return None
-
-    if nilai["tugas"] == None:
-        return None
-
-    if nilai["uts"] == None or nilai["uas"] == None:
+    if (
+        nilai["proyek"] is None
+        or nilai["tugas"] is None
+        or nilai["uts"] is None
+        or nilai["uas"] is None
+    ):
         return None
 
     nilai_akhir = (
@@ -134,29 +138,34 @@ def rekap_nilai():
 
     print(
         f"{'NIM':<12}"
-        f"{'Nama Mahasiswa':<32}"
-        f"{'Proyek':<9}"
-        f"{'Tugas':<9}"
-        f"{'UTS':<7}"
-        f"{'UAS':<7}"
-        f"{'Akhir':<9}"
+        f"{'Nama Mahasiswa':<23}"
+        f"{'Proyek':<8}"
+        f"{'Tugas':<8}"
+        f"{'UTS':<6}"
+        f"{'UAS':<6}"
+        f"{'Akhir':<8}"
         f"{'Predikat'}"
     )
 
-    print("-" * 94)
+    print("-" * 81)
 
     for mahasiswa in data.daftar_mahasiswa:
         nilai = mahasiswa["nilai"]
 
-        proyek = str(nilai["proyek"]) if nilai["proyek"] != None else "-"
-        tugas = str(nilai["tugas"]) if nilai["tugas"] != None else "-"
-        uts = str(nilai["uts"]) if nilai["uts"] != None else "-"
-        uas = str(nilai["uas"]) if nilai["uas"] != None else "-"
+        nama = mahasiswa["nama"]
+
+        if len(nama) > 20:
+            nama = nama[:17] + "..."
+
+        proyek = str(nilai["proyek"]) if nilai["proyek"] is not None else "-"
+        tugas = str(nilai["tugas"]) if nilai["tugas"] is not None else "-"
+        uts = str(nilai["uts"]) if nilai["uts"] is not None else "-"
+        uas = str(nilai["uas"]) if nilai["uas"] is not None else "-"
 
         nilai_akhir = hitung_nilai_akhir(mahasiswa)
 
-        if nilai_akhir == None:
-            akhir = "Belum ada"
+        if nilai_akhir is None:
+            akhir = "-"
             predikat = "-"
 
         else:
@@ -175,14 +184,14 @@ def rekap_nilai():
 
         print(
             f"{mahasiswa['nim']:<12}"
-            f"{mahasiswa['nama']:<32}"
-            f"{proyek:<9}"
-            f"{tugas:<9}"
-            f"{uts:<7}"
-            f"{uas:<7}"
-            f"{akhir:<9}"
+            f"{nama:<23}"
+            f"{proyek:<8}"
+            f"{tugas:<8}"
+            f"{uts:<6}"
+            f"{uas:<6}"
+            f"{akhir:<8}"
             f"{predikat}"
         )
 
-    print("-" * 94)
+    print("-" * 81)
     print("Bobot: Proyek 50% | Tugas 20% | UTS 15% | UAS 15%")
