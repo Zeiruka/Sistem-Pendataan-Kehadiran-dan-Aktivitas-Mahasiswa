@@ -2,7 +2,7 @@
 # Fitur pencatatan dan rekap nilai mahasiswa
 
 import data
-from helper import judul, input_angka
+from helper import judul, input_angka, konfirmasi
 
 
 bobot_proyek = 50
@@ -21,53 +21,55 @@ def input_nilai():
 
     print("Mahasiswa:", mahasiswa["nama"])
 
-    print("\nKomponen Penilaian:")
-    print("1. Proyek (50%)")
-    print("2. Tugas (20%)")
-    print("3. UTS (15%)")
-    print("4. UAS (15%)")
+    while True:
+        print("\nKomponen Penilaian:")
+        print("1. Proyek (50%)")
+        print("2. Tugas (20%)")
+        print("3. UTS (15%)")
+        print("4. UAS (15%)")
 
-    pilihan = input_angka("Pilih komponen: ", 1, 4)
+        pilihan = input_angka("Pilih komponen: ", 1, 4)
 
-    if pilihan == 1:
-        nilai = input_angka("Nilai Proyek (0-100): ", 0, 100)
-        mahasiswa["nilai"]["proyek"].append(nilai)
-        print("Nilai Proyek berhasil ditambahkan.")
+        if pilihan == 1:
+            nilai = input_angka("Nilai Rata-rata Proyek (0-100): ", 0, 100)
+            mahasiswa["nilai"]["proyek"] = nilai
+            print("Nilai Proyek berhasil disimpan.")
 
-    elif pilihan == 2:
-        nilai = input_angka("Nilai Tugas (0-100): ", 0, 100)
-        mahasiswa["nilai"]["tugas"].append(nilai)
-        print("Nilai Tugas berhasil ditambahkan.")
+        elif pilihan == 2:
+            nilai = input_angka("Nilai Rata-rata Tugas (0-100): ", 0, 100)
+            mahasiswa["nilai"]["tugas"] = nilai
+            print("Nilai Tugas berhasil disimpan.")
 
-    elif pilihan == 3:
-        nilai = input_angka("Nilai UTS (0-100): ", 0, 100)
-        mahasiswa["nilai"]["uts"] = nilai
-        print("Nilai UTS berhasil disimpan.")
+        elif pilihan == 3:
+            nilai = input_angka("Nilai UTS (0-100): ", 0, 100)
+            mahasiswa["nilai"]["uts"] = nilai
+            print("Nilai UTS berhasil disimpan.")
 
-    elif pilihan == 4:
-        nilai = input_angka("Nilai UAS (0-100): ", 0, 100)
-        mahasiswa["nilai"]["uas"] = nilai
-        print("Nilai UAS berhasil disimpan.")
+        elif pilihan == 4:
+            nilai = input_angka("Nilai UAS (0-100): ", 0, 100)
+            mahasiswa["nilai"]["uas"] = nilai
+            print("Nilai UAS berhasil disimpan.")
+
+        if not konfirmasi("\nIngin input komponen nilai lainnya?"):
+            print("Kembali ke menu utama.")
+            break
 
 
 def hitung_nilai_akhir(mahasiswa):
     nilai = mahasiswa["nilai"]
 
-    if len(nilai["proyek"]) == 0:
+    if nilai["proyek"] == None:
         return None
 
-    if len(nilai["tugas"]) == 0:
+    if nilai["tugas"] == None:
         return None
 
     if nilai["uts"] == None or nilai["uas"] == None:
         return None
 
-    rata_proyek = sum(nilai["proyek"]) / len(nilai["proyek"])
-    rata_tugas = sum(nilai["tugas"]) / len(nilai["tugas"])
-
     nilai_akhir = (
-        rata_proyek * bobot_proyek / 100
-        + rata_tugas * bobot_tugas / 100
+        nilai["proyek"] * bobot_proyek / 100
+        + nilai["tugas"] * bobot_tugas / 100
         + nilai["uts"] * bobot_uts / 100
         + nilai["uas"] * bobot_uas / 100
     )
@@ -82,40 +84,35 @@ def rekap_nilai():
         print("Belum ada data mahasiswa.")
         return
 
+    print(
+        f"{'NIM':<12}"
+        f"{'Nama Mahasiswa':<32}"
+        f"{'Proyek':<9}"
+        f"{'Tugas':<9}"
+        f"{'UTS':<7}"
+        f"{'UAS':<7}"
+        f"{'Akhir':<9}"
+        f"{'Predikat'}"
+    )
+
+    print("-" * 94)
+
     for mahasiswa in data.daftar_mahasiswa:
         nilai = mahasiswa["nilai"]
 
-        print("\n", mahasiswa["nim"], "-", mahasiswa["nama"])
-
-        if len(nilai["proyek"]) > 0:
-            rata_proyek = sum(nilai["proyek"]) / len(nilai["proyek"])
-            print("Rata-rata Proyek:", round(rata_proyek, 2))
-        else:
-            print("Proyek: Belum ada nilai")
-
-        if len(nilai["tugas"]) > 0:
-            rata_tugas = sum(nilai["tugas"]) / len(nilai["tugas"])
-            print("Rata-rata Tugas:", round(rata_tugas, 2))
-        else:
-            print("Tugas: Belum ada nilai")
-
-        if nilai["uts"] == None:
-            print("UTS: Belum ada nilai")
-        else:
-            print("UTS:", nilai["uts"])
-
-        if nilai["uas"] == None:
-            print("UAS: Belum ada nilai")
-        else:
-            print("UAS:", nilai["uas"])
+        proyek = str(nilai["proyek"]) if nilai["proyek"] != None else "-"
+        tugas = str(nilai["tugas"]) if nilai["tugas"] != None else "-"
+        uts = str(nilai["uts"]) if nilai["uts"] != None else "-"
+        uas = str(nilai["uas"]) if nilai["uas"] != None else "-"
 
         nilai_akhir = hitung_nilai_akhir(mahasiswa)
 
         if nilai_akhir == None:
-            print("Nilai akhir: Belum lengkap")
+            akhir = "Belum ada"
+            predikat = "-"
 
         else:
-            print("Nilai akhir:", round(nilai_akhir, 2))
+            akhir = str(round(nilai_akhir, 2))
 
             if nilai_akhir >= 85:
                 predikat = "A"
@@ -128,4 +125,16 @@ def rekap_nilai():
             else:
                 predikat = "E"
 
-            print("Predikat:", predikat)
+        print(
+            f"{mahasiswa['nim']:<12}"
+            f"{mahasiswa['nama']:<32}"
+            f"{proyek:<9}"
+            f"{tugas:<9}"
+            f"{uts:<7}"
+            f"{uas:<7}"
+            f"{akhir:<9}"
+            f"{predikat}"
+        )
+
+    print("-" * 94)
+    print("Bobot: Proyek 50% | Tugas 20% | UTS 15% | UAS 15%")

@@ -34,8 +34,8 @@ def tambah_data():
             "nama": nama,
             "kehadiran": [],
             "nilai": {
-                "proyek": [],
-                "tugas": [],
+                "proyek": None,
+                "tugas": None,
                 "uts": None,
                 "uas": None
             }

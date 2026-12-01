@@ -9,8 +9,8 @@ daftar_mahasiswa = [
         "nama": "Cinta Nora Hutasoit",
         "kehadiran": [],
         "nilai": {
-            "proyek": [],
-            "tugas": [],
+            "proyek": None,
+            "tugas": None,
             "uts": None,
             "uas": None
         }
@@ -20,8 +20,8 @@ daftar_mahasiswa = [
         "nama": "Muhammad Raihan Ikrimah Siregar",
         "kehadiran": [],
         "nilai": {
-            "proyek": [],
-            "tugas": [],
+            "proyek": None,
+            "tugas": None,
             "uts": None,
             "uas": None
         }
@@ -31,8 +31,8 @@ daftar_mahasiswa = [
         "nama": "Dance Trisindo Sianturi",
         "kehadiran": [],
         "nilai": {
-            "proyek": [],
-            "tugas": [],
+            "proyek": None,
+            "tugas": None,
             "uts": None,
             "uas": None
         }
@@ -42,8 +42,8 @@ daftar_mahasiswa = [
         "nama": "Elvira Natalia Anggraini Hutabarat",
         "kehadiran": [],
         "nilai": {
-            "proyek": [],
-            "tugas": [],
+            "proyek": None,
+            "tugas": None,
             "uts": None,
             "uas": None
         }
@@ -53,8 +53,8 @@ daftar_mahasiswa = [
         "nama": "Taqiyya Mafaza",
         "kehadiran": [],
         "nilai": {
-            "proyek": [],
-            "tugas": [],
+            "proyek": None,
+            "tugas": None,
             "uts": None,
             "uas": None
         }
