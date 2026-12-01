@@ -22,7 +22,7 @@ def input_nilai():
         print("\nDaftar Mahasiswa:")
 
         for i, mhs in enumerate(data.daftar_mahasiswa, 1):
-            print(i, ".", mhs["nama"], "-", mhs["nim"])
+            print(f"{i}. {mhs['nama']} - {mhs['nim']}")
 
         pilihan = input("\nPilih nomor atau masukkan NIM: ")
 
