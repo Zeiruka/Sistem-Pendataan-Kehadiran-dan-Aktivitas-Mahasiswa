@@ -2,7 +2,7 @@
 # Fitur pencatatan dan laporan aktivitas akademik
 
 import data
-from helper import judul, input_teks, konfirmasi
+from helper import judul, input_teks, input_angka, konfirmasi
 
 
 def catat_aktivitas():
@@ -15,9 +15,10 @@ def catat_aktivitas():
     while True:
         print("\nMasukkan informasi aktivitas.")
 
-        tanggal = input_teks("Tanggal     : ")
-        mata_kuliah = input_teks("Mata kuliah : ")
-        keterangan = input_teks("Keterangan  : ")
+        tanggal = input_teks("Tanggal       : ")
+        mata_kuliah = input_teks("Mata kuliah   : ")
+        pertemuan = input_angka("Pertemuan ke  : ", 1, 20)
+        keterangan = input_teks("Keterangan    : ")
 
         # Mengambil mahasiswa yang hadir pada tanggal tersebut
         peserta = []
@@ -39,6 +40,7 @@ def catat_aktivitas():
         judul("Periksa Data Aktivitas Akademik")
         print("Tanggal       :", tanggal)
         print("Mata kuliah   :", mata_kuliah)
+        print("Pertemuan ke  :", pertemuan)
         print("Keterangan    :", keterangan)
         print("Jumlah peserta:", len(peserta))
 
@@ -46,6 +48,7 @@ def catat_aktivitas():
             aktivitas_baru = {
                 "tanggal": tanggal,
                 "mata_kuliah": mata_kuliah,
+                "pertemuan": pertemuan,
                 "keterangan": keterangan,
                 "peserta": peserta
             }
@@ -77,6 +80,7 @@ def laporan_aktivitas():
 
         print("Tanggal       :", aktivitas["tanggal"])
         print("Mata kuliah   :", aktivitas["mata_kuliah"])
+        print("Pertemuan ke  :", aktivitas["pertemuan"])
         print("Keterangan    :", aktivitas["keterangan"])
         print("Jumlah peserta:", len(aktivitas["peserta"]))
 
