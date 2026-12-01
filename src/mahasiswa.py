@@ -43,6 +43,7 @@ def tambah_data():
 
         data.daftar_mahasiswa.append(mahasiswa_baru)
         print("Data mahasiswa berhasil ditambahkan.")
+
     else:
         print("Penambahan data dibatalkan.")
 
@@ -52,6 +53,7 @@ def tampilkan_data():
 
     if len(data.daftar_mahasiswa) == 0:
         print("Belum ada data mahasiswa.")
+
     else:
         nomor = 1
 
@@ -79,5 +81,6 @@ def hapus_data():
                     aktivitas["peserta"].remove(mahasiswa["nim"])
 
             print("Data mahasiswa berhasil dihapus.")
+
         else:
             print("Penghapusan dibatalkan.")
