@@ -2,7 +2,7 @@
 # Fitur pencatatan dan rekap kehadiran
 
 import data
-from helper import judul, garis
+from helper import judul, input_tanggal
 
 
 def catat_kehadiran():
@@ -12,44 +12,9 @@ def catat_kehadiran():
         print("Belum ada data mahasiswa.")
         return
 
-    # Memeriksa format dan validitas tanggal
-    tanggal = input("Masukkan tanggal (DD-MM-YYYY): ")
+    tanggal = input_tanggal("Masukkan tanggal (DD-MM-YYYY): ")
 
-    while True:
-        bagian = tanggal.split("-")
-
-        if len(bagian) != 3:
-            print("Format tanggal harus DD-MM-YYYY.")
-        elif not (bagian[0].isdigit() and bagian[1].isdigit() and bagian[2].isdigit()):
-            print("Tanggal harus menggunakan angka.")
-        else:
-            hari = int(bagian[0])
-            bulan = int(bagian[1])
-            tahun = int(bagian[2])
-
-            if bulan < 1 or bulan > 12:
-                print("Bulan tidak valid.")
-            elif tahun < 1:
-                print("Tahun tidak valid.")
-            else:
-                jumlah_hari = 31
-
-                if bulan == 4 or bulan == 6 or bulan == 9 or bulan == 11:
-                    jumlah_hari = 30
-                elif bulan == 2:
-                    if tahun % 400 == 0 or (tahun % 4 == 0 and tahun % 100 != 0):
-                        jumlah_hari = 29
-                    else:
-                        jumlah_hari = 28
-
-                if hari >= 1 and hari <= jumlah_hari:
-                    break
-                else:
-                    print("Tanggal tidak valid.")
-
-        tanggal = input("Masukkan tanggal kembali: ")
-
-    # Memeriksa apakah tanggal tersebut sudah pernah dicatat
+    # Memeriksa apakah tanggal sudah pernah dicatat
     for mahasiswa in data.daftar_mahasiswa:
         for catatan in mahasiswa["kehadiran"]:
             if catatan["tanggal"] == tanggal:
@@ -84,7 +49,6 @@ def rekap_kehadiran():
         print("Belum ada data mahasiswa.")
         return
 
-    # Judul kolom
     print(f"{'NIM':<12}{'Nama Mahasiswa':<34}{'H':<4}{'I':<4}{'S':<4}{'A':<4}{'Persen':<9}{'Keterangan'}")
     print("-" * 81)
 
@@ -97,19 +61,22 @@ def rekap_kehadiran():
         for catatan in mahasiswa["kehadiran"]:
             if catatan["status"] == "H":
                 hadir += 1
+
             elif catatan["status"] == "I":
                 izin += 1
+
             elif catatan["status"] == "S":
                 sakit += 1
+
             elif catatan["status"] == "A":
                 alpa += 1
 
         total = len(mahasiswa["kehadiran"])
 
         if total == 0:
-            persen = 0
-            keterangan = "Belum ada data"
             persen_teks = "-"
+            keterangan = "Belum ada data"
+
         else:
             persen = hadir / total * 100
             persen_teks = str(round(persen, 1)) + "%"
@@ -119,7 +86,6 @@ def rekap_kehadiran():
             else:
                 keterangan = "Kurang"
 
-        # Menampilkan data dengan lebar kolom tetap
         print(f"{mahasiswa['nim']:<12}{mahasiswa['nama']:<34}{hadir:<4}{izin:<4}{sakit:<4}{alpa:<4}{persen_teks:<9}{keterangan}")
 
     print("-" * 90)
