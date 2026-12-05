@@ -27,7 +27,8 @@ Melalui program ini, proses pendataan dapat dilakukan secara lebih terstruktur s
 2. Muhammad Raihan Ikrimah Siregar — `261712065`
 3. Dance Trisindo Sianturi — `261712051`
 4. Elvira Natalia Angraini Hutabarat — `261712055`
-5. Taqiyya Mafaza — `261712058`
+5. Mesakh Jordan — `261712057`
+6. Taqiyya Mafaza — `261712058`
 
 ---
 
