@@ -1,4 +1,3 @@
-
 # Modul data: penyimpanan data dan fungsi pencarian
 
 
@@ -90,7 +89,7 @@ def pilih_mahasiswa():
     for mahasiswa in daftar_mahasiswa:
         print(mahasiswa["nim"], "-", mahasiswa["nama"])
 
-    nim = input("\nMasukkan NIM mahasiswa: ")
+    nim = input("\nMasukkan NIM mahasiswa: ").strip()
 
     mahasiswa = cari_mahasiswa(nim)
 
