@@ -1,5 +1,4 @@
 # Fitur pencatatan dan rekap kehadiran
-
 import data
 from helper import judul, input_tanggal
 
@@ -23,22 +22,44 @@ def catat_kehadiran():
     print("\nMasukkan status kehadiran setiap mahasiswa.")
     print("H = Hadir, I = Izin, S = Sakit, A = Alpa")
 
+    daftar_catatan = []
+
     for mahasiswa in data.daftar_mahasiswa:
         status = input(mahasiswa["nim"] + " - " + mahasiswa["nama"] + " : ")
-        status = status.upper()
+        status = status.strip().upper()
 
         while status not in ["H", "I", "S", "A"]:
             print("Status hanya boleh H, I, S, atau A.")
-            status = input("Masukkan status: ").upper()
+            status = input("Masukkan status: ").strip().upper()
 
         catatan = {
             "tanggal": tanggal,
             "status": status
         }
 
-        mahasiswa["kehadiran"].append(catatan)
+        daftar_catatan.append({
+            "mahasiswa": mahasiswa,
+            "catatan": catatan
+        })
 
-    print("Kehadiran berhasil dicatat.")
+    print("\nPeriksa data kehadiran:")
+
+    for data_catatan in daftar_catatan:
+        mahasiswa = data_catatan["mahasiswa"]
+        catatan = data_catatan["catatan"]
+        print(mahasiswa["nama"], "-", catatan["status"])
+
+    jawaban = input("Simpan data kehadiran? (y/n): ")
+
+    if jawaban.strip().lower() == "y":
+        for data_catatan in daftar_catatan:
+            mahasiswa = data_catatan["mahasiswa"]
+            catatan = data_catatan["catatan"]
+            mahasiswa["kehadiran"].append(catatan)
+
+        print("Kehadiran berhasil dicatat.")
+    else:
+        print("Pencatatan kehadiran dibatalkan.")
 
 
 def rekap_kehadiran():
@@ -60,13 +81,10 @@ def rekap_kehadiran():
         for catatan in mahasiswa["kehadiran"]:
             if catatan["status"] == "H":
                 hadir += 1
-
             elif catatan["status"] == "I":
                 izin += 1
-
             elif catatan["status"] == "S":
                 sakit += 1
-
             elif catatan["status"] == "A":
                 alpa += 1
 
@@ -75,7 +93,6 @@ def rekap_kehadiran():
         if total == 0:
             persen_teks = "-"
             keterangan = "Belum ada data"
-
         else:
             persen = hadir / total * 100
             persen_teks = str(round(persen, 1)) + "%"
