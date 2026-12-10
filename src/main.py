@@ -1,4 +1,3 @@
-
 # Program utama Sistem Pendataan Kehadiran dan Aktivitas Mahasiswa
 
 import mahasiswa
@@ -77,3 +76,55 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+
+
+
+
+# CATATAN MATERI MODUL MAIN
+
+# 1. IMPORT
+# import digunakan untuk memanggil modul lain agar fungsi
+# di dalamnya dapat digunakan pada program utama.
+# Contoh: import mahasiswa untuk menggunakan fungsi
+# tambah_data(), tampilkan_data(), dan hapus_data().
+
+# 2. FUNGSI MAIN
+# main() merupakan fungsi utama yang mengatur jalannya
+# program, mulai dari menampilkan menu hingga menjalankan
+# fitur sesuai pilihan pengguna.
+
+# 3. WHILE
+# while digunakan untuk mengulang tampilan menu selama
+# pilihan pengguna tidak sama dengan 0.
+
+# 4. INPUT DAN VALIDASI
+# input_angka() digunakan untuk menerima pilihan menu
+# sekaligus memastikan angka berada dalam rentang 0 sampai 9.
+
+# 5. IF, ELIF, DAN ELSE
+# if dan elif digunakan untuk menentukan perintah yang
+# dijalankan berdasarkan pilihan pengguna.
+
+# 6. PEMANGGILAN FUNGSI
+# NamaModul.nama_fungsi() digunakan untuk menjalankan
+# fungsi yang terdapat di dalam modul lain.
+# Contoh: mahasiswa.tambah_data().
+
+# 7. OPERATOR PERBANDINGAN
+# != digunakan untuk memeriksa apakah dua nilai tidak sama.
+# == digunakan untuk memeriksa apakah dua nilai sama.
+
+# 8. IF __NAME__ == "__MAIN__"
+# Digunakan untuk memastikan fungsi main() hanya dijalankan
+# ketika file ini dijalankan secara langsung,
+# bukan ketika diimpor oleh modul lain.
+
+# 9. ALUR PROGRAM
+# Program menampilkan menu utama, menerima pilihan pengguna,
+# kemudian menjalankan fitur dari modul mahasiswa, kehadiran,
+# aktivitas, atau nilai.
+# Setelah fitur selesai, pengguna menekan Enter untuk
+# kembali ke menu utama.
+# Program berhenti ketika pengguna memilih angka 0.
